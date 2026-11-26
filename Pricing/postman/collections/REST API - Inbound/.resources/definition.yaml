@@ -20,20 +20,23 @@ variables:
     disabled: false
     secret: false
   - key: salesforce_consumer_key_0crj
-    secret: true
+    value: ""
     disabled: false
   - key: uri/sobjects
-    value: ""
+    value: services/data/v68.0/sobjects
     disabled: false
     secret: false
   - key: uri/query
-    value: ""
+    value: services/data/v68.0/query
     disabled: false
     secret: false
   - key: uri
-    value: ""
+    value: services/data/v68.0
     disabled: false
     secret: false
+  - key: uri/apexrest
+    value: ""
+    disabled: false
 auth:
   - id: a0fe793c-6b8a-42ed-bd8e-9987e6fd9d8b
     type: bearer

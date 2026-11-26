@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{instance_url}}/{{uri/apexrest}}/upsertOrder/"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "orderRequestList": [
+        {
+          "id": "",
+          "externalId": "TOTVS-PED-1001",
+          "status": "Draft",
+          "effectiveDate": "2026-11-25",
+          "accountExternalId": "1",
+          "pricebook2ExternalId": "",
+          "paymentTermExternalId": "1",
+          "distributionCenterExternalId": "1",
+    	  "shippingMethod": "CIF",
+    	  "addressExternalId": "1",
+    	  "deliveryDate": "2027-11-11",
+          "orderItemList": [
+            {
+              "id": "",
+              "externalId": "1",
+              "quantity": 2,
+              "unitPrice": 1500.00,
+              "productExternalId": "1"
+            },
+            {
+              "id": "",
+              "externalId": "2",
+              "quantity": 1,
+              "unitPrice": 800.00,
+              "productExternalId": "2"
+            }
+          ]
+        }
+      ]
+    }
+order: 4000
