@@ -181,7 +181,7 @@ public with sharing class CalloutOrder {
 	public static DataIntegrationFields.CalloutResponse fillCalloutResponse(HttpResponse response) {
 		try {
 			if (response.getStatusCode() != 200 && response.getStatusCode() != 201) {
-				throw new CustomException('Request Failled');
+				throw new CustomException('[!] Request Failled [!]');
 			}
 
 			Boolean hasError = false;
