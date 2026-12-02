@@ -81,9 +81,9 @@ global with sharing class DataIntegrationFields {
 		public List<String> getRequiredLookups() {
 			return new List<String>{
 				'AccountId',
-				'PaymentTerm__c',
-				'DistributionCenter__c',
-				'Address'
+				'Payment_Term__c',
+				'Distribution_Center__c',
+				'Address__c'
 			};
 		}
 
@@ -254,14 +254,15 @@ global with sharing class DataIntegrationFields {
 		public List<ResponseParametersWrapper> items;
 	}
 
-	public class RequestList { // Alterar o Nome das Variaveis Se Necessário
-		List<OrderParameters> orderRequestList;
+	public class RequestList {
+		public List<OrderParameters> request;
 
 		public RequestList(List<DataIntegrationFields.OrderParameters> orderRequestList) {
-			this.orderRequestList = orderRequestList;
+			this.request = orderRequestList;
 		}
 	}
-	public class Request { // Alterar o Nome das Variaveis Se Necessário
+
+	public class Request {
 		OrderParameters orderRequest;
 
 		public Request(DataIntegrationFields.OrderParameters orderRequest) {
@@ -279,15 +280,22 @@ global with sharing class DataIntegrationFields {
 
 		public String paymentTermExternalId;
 		public String distributionCenterExternalId;
+		public String addressExternalId;
+		public String shippingMethod;
+		public Date deliveryDate;
 
 		public OrderParameters(Order order) {
 			this.externalId = order.ExternalId__c;
 			this.status = order.Status;
 			this.effectiveDate = order.EffectiveDate;
-			this.accountExternalId = order.Account.ExternalId__c;
-			this.pricebook2ExternalId = order.Pricebook2.ExternalId__c;
-			this.paymentTermExternalId = order.Payment_Term__r.ExternalId__c;
-			this.distributionCenterExternalId = order.Distribution_Center__r.ExternalId__c;
+			this.accountExternalId = order.Account?.ExternalId__c;
+			this.pricebook2ExternalId = order.Pricebook2?.ExternalId__c;
+			
+			this.paymentTermExternalId = order.Payment_Term__r?.ExternalId__c;
+			this.distributionCenterExternalId = order.Distribution_Center__r?.ExternalId__c;
+			this.addressExternalId = order.Address__r?.ExternalId__c;
+			this.shippingMethod = order.Shipping_Method__c;
+			this.deliveryDate = order.Delivery_Date__c;
 
 			this.orderItemList = new List<OrderItemParameters>();
 			for (OrderItem orderItem : order.OrderItems) {
@@ -307,9 +315,9 @@ global with sharing class DataIntegrationFields {
 			this.externalId = orderItem.ExternalId__c;
 			this.quantity = orderItem.Quantity;
 			this.unitPrice = orderItem.UnitPrice;
-			this.orderExternalId = orderItem.Order.ExternalId__c;
-			this.productExternalId = orderItem.Product2.ExternalId__c;
-			this.pricebookEntryExternalId = orderItem.PricebookEntry.ExternalId__c;
+			this.orderExternalId = orderItem.Order?.ExternalId__c;
+			this.productExternalId = orderItem.Product2?.ExternalId__c;
+			this.pricebookEntryExternalId = orderItem.PricebookEntry?.ExternalId__c;
 		}
 	}
 

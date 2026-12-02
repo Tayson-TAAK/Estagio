@@ -1,6 +1,7 @@
-public with sharing class CalloutOrder {
+public with sharing class CalloutOrder extends BaseTriggerHandler{
 	public static DataIntegrationFields.CalloutResponse executeCalloutOrder(List<String> orderIdList) {
-		if (orderIdList.isEmpty()) return new DataIntegrationFields.CalloutResponse('Lista de Order Id Vazia!');
+
+		if (orderIdList.isEmpty()) return new DataIntegrationFields.CalloutResponse('[!] Lista de Order Id Vazia! [!]');
 
 		List<Order> sendOrderList;
 		DataIntegrationFields.CalloutResponse calloutResponse;
@@ -27,9 +28,10 @@ public with sharing class CalloutOrder {
 			calloutResponse = fillCalloutResponse(response);
 		}
 		catch (Exception ex) {
-			System.debug('Exception Integration => ' + ex.getMessage());
-			return new DataIntegrationFields.CalloutResponse(ex.getMessage() + ' - ' + ex.getStackTraceString());
+			System.debug('[!] Exception Integration => ' + ex.getMessage() + ' [!]');
+			return new DataIntegrationFields.CalloutResponse('[!] ' + ex.getMessage() + ' - ' + ex.getStackTraceString() + ' [!]');
 		}
+		
 
 		try {
 			List<String> externalIdList = new List<String>();
@@ -68,7 +70,8 @@ public with sharing class CalloutOrder {
 
 	public static List<Order> getOrders(List<String> orderIdList) {
 		return [
-			SELECT	Id, ExternalId__c, Status, EffectiveDate, Account.ExternalId__c, Pricebook2.ExternalId__c,
+			SELECT	Id, ExternalId__c, Status, EffectiveDate, Account.ExternalId__c, Pricebook2.ExternalId__c, Payment_Term__r.ExternalId__c,
+					Distribution_Center__r.ExternalId__c, Shipping_Method__c, Address__r.ExternalId__c, Delivery_Date__c,
 					(
 						SELECT Id, ExternalId__c, Quantity, UnitPrice,
 							   Order.ExternalId__c, Product2.ExternalId__c, PricebookEntry.ExternalId__c
@@ -82,11 +85,11 @@ public with sharing class CalloutOrder {
 
 	public static IntegrationSettings handlerAccessToken(AccessTokenLog accessTokenLog) {
 		IntegrationSetting__c settingRecord = [
-			SELECT Id, LastAccessTokenTime__c, AccessTokenTime__c, Timeout__c,
+			SELECT Id, AccessTokenTime__c, Timeout__c,
 				   EndpointAccessToken__c, AccessToken__c, Endpoint__c, ClientId__c,
-				   ClientSecret__c, User__c, Password__c, Method__c
+				   ClientSecret__c, User__c, Password__c, Method__c, LastAccessTokenTime__c
 			  FROM IntegrationSetting__c
-			 WHERE Name = 'IntegrationOutUsername'
+			 WHERE Name = 'WebAPI'
 			 LIMIT 1
 		];
 		IntegrationSettings integrationSetting = new IntegrationSettings(settingRecord);
@@ -100,11 +103,17 @@ public with sharing class CalloutOrder {
 	}
 
 	public static IntegrationSettings getAccessToken(IntegrationSettings integrationSetting, AccessTokenLog accessTokenLog) {
+		if (String.isBlank(integrationSetting.endpointAccessToken)) {
+			throw new CustomException('[!] EndpointAccessToken__c não configurado para o registro WebAPI em IntegrationSetting__c. [!]');
+		}
+		if (integrationSetting.timeout == null) {
+			throw new CustomException('[!] Timeout__c não configurado para o registro WebAPI em IntegrationSetting__c. [!]');
+		}
+
 		String body = '' +
-			'grant_type=password&client_id=' + integrationSetting.clientId +
-			'&client_secret=' + integrationSetting.clientSecret +
-			'&username=' + integrationSetting.user +
-			'&password=' + integrationSetting.password;
+			'grant_type=client_credentials'+
+			'&client_id=' + integrationSetting.clientId +
+			'&client_secret=' + integrationSetting.clientSecret;
 		String endpoint = integrationSetting.endpointAccessToken + '?' + body;
 
 		HttpRequest request = new HttpRequest();
@@ -185,9 +194,11 @@ public with sharing class CalloutOrder {
 			}
 
 			Boolean hasError = false;
+
 			List<DataIntegrationFields.ResponseParametersWrapper> responseParameters =
-			(List<DataIntegrationFields.ResponseParametersWrapper>)JSON.deserialize(
-				response.getBody(), List<DataIntegrationFields.ResponseParametersWrapper>.class
+			(List<DataIntegrationFields.ResponseParametersWrapper>) JSON.deserialize(
+				response.getBody(), 
+				List<DataIntegrationFields.ResponseParametersWrapper>.class
 			);
 
 			for (DataIntegrationFields.ResponseParametersWrapper responseParameter : responseParameters) {
@@ -312,6 +323,7 @@ public with sharing class CalloutOrder {
 
 			this.hasUpdateAccessToken = false;
 		}
+
 		public void changeAccessTokenTime(Decimal newAccessTokenTime, String accessToken) {
 			this.hasUpdateAccessToken = true;
 			this.lastAccessTokenTime = newAccessTokenTime;

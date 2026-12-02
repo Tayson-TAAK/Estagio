@@ -3,14 +3,14 @@ description: |-
   This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.
 
   A successful POST request typically returns a `200 OK` or `201 Created` response code.
-url: https://orgfarm-2b0d51882a-dev-ed.develop.my.salesforce.com/services/oauth2/token
+url: "{{instance_url}}/services/oauth2/token"
 method: POST
 body:
   type: urlencoded
   content:
-    client_id: "{{salesforce_consumer_key_0crj}}"
+    client_id: "{{client_id}}"
     grant_type: client_credentials
-    client_secret: ACDFD1BB24F0C195C09FF7BF5AAB06E6552C397F10682CD30399B68294D0E002
+    client_secret: "{{client_secret}}"
 scripts:
   - type: afterResponse
     code: |-

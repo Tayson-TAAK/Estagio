@@ -1,0 +1,38 @@
+$kind: http-request
+url: "{{instance_url}}/{{uri/apexrest}}/upsertOrder"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "request": [
+            {
+                "clienteCode": "01134080000130",
+                "orderNumber": "Brazil",
+                "orderItems": [
+                    {
+                        "productCode": "1139",
+                        "orderitemCode": "001",
+                        "quantity": 1,
+                        "unitPrice": 249.99,
+                        "totvsItem": true,
+                        "deliveryDate": "2026-12-04",
+                        "motorPrice": 249.99,
+                        "status": "Draft"
+                    }
+                ],
+                "addressCode": null,
+                "conditionCode": "90",
+                "effectiveDate": "2026-11-30",
+                "freightType": null,
+                "distributionCenter": null,
+                "deliveryDate": "2026-12-04",
+                "deliveryDateERP": null,
+                "status": "Draft",
+                "obs": "Pedido simulado de Joao Pedro - Camisa do Corinthians preta, tamanho M.",
+                "priority": null
+            }
+        ]
+    }
+examples: .resources/Moises Callout.resources/examples
+order: 5284

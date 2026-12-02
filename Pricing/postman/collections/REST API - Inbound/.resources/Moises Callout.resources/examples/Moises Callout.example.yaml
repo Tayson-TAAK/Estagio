@@ -1,0 +1,68 @@
+$kind: http-example
+request:
+  url: "{{instance_url}}/{{uri/apexrest}}/upsertOrder"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+          "request": [
+              {
+                  "clienteCode": "01134080000130",
+                  "orderNumber": "Brazil",
+                  "orderItems": [
+                      {
+                          "productCode": "1139",
+                          "orderitemCode": "001",
+                          "quantity": 1,
+                          "unitPrice": 249.99,
+                          "totvsItem": true,
+                          "deliveryDate": "2026-12-04",
+                          "motorPrice": 249.99,
+                          "status": "Draft"
+                      }
+                  ],
+                  "addressCode": null,
+                  "conditionCode": "90",
+                  "effectiveDate": "2026-11-30",
+                  "freightType": null,
+                  "distributionCenter": null,
+                  "deliveryDate": "2026-12-04",
+                  "deliveryDateERP": null,
+                  "status": "Draft",
+                  "obs": "Pedido simulado de Joao Pedro - Camisa do Corinthians preta, tamanho M.",
+                  "priority": null
+              }
+          ]
+      }
+response:
+  statusCode: 200
+  statusText: ""
+  headers:
+    :status: "200"
+    date: Tue, 01 Dec 2026 12:26:22 GMT
+    content-type: application/json
+    x-robots-tag: none
+    cache-control: no-cache,must-revalidate,max-age=0,no-store,private
+    x-content-type-options: nosniff
+    x-sfdc-trace-flags: "01"
+    content-encoding: gzip
+    permissions-policy: unload=*
+    vary: Accept-Encoding
+    strict-transport-security: max-age=63072000; includeSubDomains
+    server: sfdcedge
+    x-sfdc-request-id: 6a51af9353dd92eb86a5309b0ac386b4
+    x-request-id: 6a51af9353dd92eb86a5309b0ac386b4
+    x-sfdc-edge-cache: none
+  body:
+    type: json
+    content: |-
+      {
+        "orderIds": [
+          "801fj00002KuzsHAAR"
+        ],
+        "itemCount": 1,
+        "orderCount": 1,
+        "status": "SUCCESS"
+      }
+order: 1000

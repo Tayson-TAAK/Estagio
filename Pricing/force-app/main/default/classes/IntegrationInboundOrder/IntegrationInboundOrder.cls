@@ -5,6 +5,14 @@ global with sharing class IntegrationInboundOrder {
 
 	@HttpPost
 	global static void doPost(List<DataIntegrationFields.OrderINData> orderRequestList) {
+
+		//Desativa as triggers
+		OrderHandler.disableTriggers(new Set<SObjectType>{
+			Order.SObjectType,
+			OrderItem.SObjectType,
+			Account.SObjectType
+		});
+
 		SavePoint savePoint = Database.setSavePoint();
 		RestResponse response = RestContext.response;
 
@@ -90,6 +98,13 @@ global with sharing class IntegrationInboundOrder {
 				isInboundContext = false;
 			}
 		}
+		
+		//Ativa as triggers
+		OrderHandler.enableTriggers(new Set<SObjectType>{
+			Order.SObjectType,
+			OrderItem.SObjectType,
+			Account.SObjectType
+		});
 	}
 
 	@HttpGet

@@ -191,15 +191,19 @@ public with sharing class FactoryDataIntegration {
 	}
 
 	private static Set<String> getValidExternalIds(String sobjectApiName, Set<String> externalIds) {
-		Set<String> validIds = new Set<String>();
-		if (externalIds.isEmpty()) return validIds;
+    Set<String> validIds = new Set<String>();
+    if (externalIds == null || externalIds.isEmpty()) return validIds;
 
-		String query = 'SELECT ExternalId__c FROM ' + sobjectApiName + ' WHERE ExternalId__c IN :externalIds';
-		for (SObject record : Database.query(query)) {
-			validIds.add((String) record.get('ExternalId__c'));
-		}
-		return validIds;
-	}
+    try {
+        String query = 'SELECT ExternalId__c FROM ' + sobjectApiName + ' WHERE ExternalId__c IN :externalIds';
+        for (SObject record : Database.query(query)) {
+            validIds.add((String) record.get('ExternalId__c'));
+        }
+    } catch (Exception ex) {
+        System.debug('[!] getValidExternalIds falhou para ' + sobjectApiName + ': ' + ex.getMessage());
+    }
+    return validIds;
+}
 
 	public class FactoryDataIntegrationException extends Exception {}
 

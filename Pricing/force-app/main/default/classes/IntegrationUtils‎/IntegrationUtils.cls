@@ -3,10 +3,11 @@ public with sharing class IntegrationUtils {
 		return ((value == null || value == '' || value == 'null') ? true : false);
 	}
 
-	// Records upsert validation, adding results to the response list
 	public static void upsertRecords(
-		List<Database.UpsertResult> upsertResultList, List<DataIntegrationFields.ResponseParent> responseList,
-		List<SObject> sobjectListToUpsert, Schema.SObjectField field
+		List<Database.UpsertResult> upsertResultList, 
+		List<DataIntegrationFields.ResponseParent> responseList,
+		List<SObject> sobjectListToUpsert, 
+		Schema.SObjectField field
 	) {
 		for (Integer i = 0; i < upsertResultList.size(); i++) {
 			DataIntegrationFields.ResponseParent responseData = new DataIntegrationFields.ResponseParent();

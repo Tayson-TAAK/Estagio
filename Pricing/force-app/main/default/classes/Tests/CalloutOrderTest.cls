@@ -40,7 +40,7 @@ public with sharing class CalloutOrderTest {
 		insert (new List<OrderItem>{ newOrderItemError, newOrderItemError2 });
 
 		IntegrationSetting__c integration = (IntegrationSetting__c)sobjectFactory.createSObject(
-			new IntegrationSetting__c(Name = 'IntegrationOutUsername')
+			new IntegrationSetting__c(Name = 'WebAPI')
 		);
 		insert integration;
 	}

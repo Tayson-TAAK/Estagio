@@ -15,13 +15,6 @@ variables:
   - key: access_token
     secret: true
     disabled: false
-  - key: instance_url
-    value: ""
-    disabled: false
-    secret: false
-  - key: salesforce_consumer_key_0crj
-    value: ""
-    disabled: false
   - key: uri/sobjects
     value: services/data/v68.0/sobjects
     disabled: false
@@ -35,6 +28,9 @@ variables:
     disabled: false
     secret: false
   - key: uri/apexrest
+    value: ""
+    disabled: false
+  - key: instance_url
     value: ""
     disabled: false
 auth:

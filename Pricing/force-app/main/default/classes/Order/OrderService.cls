@@ -42,6 +42,7 @@ public with sharing class OrderService {
 
         for (Order o : this.newList) {
             if (o.hasErrors()) continue;
+            
             o.Total_Price_with_Tax__c = 0;
             for (OrderItem orderP : listOrderItem) {
                 if (orderP.OrderId == o.Id) {
